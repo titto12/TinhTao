@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<script src="assets/am-thanh.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tỉnh Táo — Cộng đồng</title>
+<link rel="stylesheet" href="assets/common.css">
+<link rel="stylesheet" href="assets/cau-chuyen/style.css">
+</head>
+<body>
+
+
+<main class="cd" id="top">
+<!-- 2.1. Banner giới thiệu cộng đồng -->
+        <section class="hero">
+
+            <!-- Tiêu đề và mô tả -->
+            <div class="hero-title">
+
+                <h1>
+                    ĐẰNG SAU MỖI BÀI ĐĂNG LÀ
+                    <br>
+                    <em>MỘT LỜI CẢNH TỈNH</em>
+                </h1>
+
+                <p>
+                    Đằng sau mỗi bài đăng cảnh báo là một trải nghiệm có thật.
+                    Đọc để nhận định thủ đoạn, nhận ra dấu hiệu bất thường
+                    và biết cách bảo vệ mình trước khi quá muộn.
+                </p>
+
+            </div>
+
+            <!-- Hình minh họa chính của banner -->
+            <div
+                class="hero-art"
+                role="img"
+                aria-label="Minh họa cảnh báo lừa đảo với điện thoại, nhân vật và dải băng cảnh báo"
+            >
+            </div>
+
+            <!-- Hướng dẫn cuộn trang -->
+            <a class="scroll-cue" href="#stories">
+                Cuộn chuột để khám phá câu chuyện
+                <span>⇩</span>
+            </a>
+
+        </section>
+
+
+        <!-- =================================
+             PHẦN 3: DANH SÁCH CÂU CHUYỆN
+        ================================== -->
+
+        <section class="stories-section" id="stories">
+
+            <!-- Tiêu đề khu vực câu chuyện -->
+            <div class="section-title">
+
+                <span class="eyebrow">
+                    CỘNG ĐỒNG · CÂU CHUYỆN THẬT
+                </span>
+
+                <h2>
+                    CHỌN MỘT CÂU CHUYỆN ĐỂ TÌM HIỂU
+                </h2>
+
+                <p>
+                    Bấm vào từng thẻ để xem chi tiết câu chuyện,
+                    nhận diện thủ đoạn và lắng nghe nội dung.
+                </p>
+
+            </div>
+
+
+            <!-- 3.1. Công cụ tìm kiếm và lọc câu chuyện -->
+            <div class="tools">
+
+                <!-- Ô tìm kiếm -->
+                <label class="search">
+
+                    <span>⌕</span>
+
+                    <input
+                        id="searchInput"
+                        type="search"
+                        placeholder="Tìm câu chuyện, chiêu thức hoặc từ khóa..."
+                    >
+
+                </label>
+
+
+                <!-- Các nút lọc theo chủ đề -->
+                <div class="filters" id="filters">
+
+                    <button
+                        class="filter active"
+                        data-filter="all"
+                    >
+                        Tất cả
+                    </button>
+
+                    <button
+                        class="filter"
+                        data-filter="job"
+                    >
+                        Việc làm & nhiệm vụ
+                    </button>
+
+                    <button
+                        class="filter"
+                        data-filter="impersonation"
+                    >
+                        Giả danh
+                    </button>
+
+                    <button
+                        class="filter"
+                        data-filter="relationship"
+                    >
+                        Tình cảm & đầu tư
+                    </button>
+
+                    <button
+                        class="filter"
+                        data-filter="account"
+                    >
+                        Tài khoản & công nghệ
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- 3.2. Khu vực hiển thị các câu chuyện -->
+            <!-- Nội dung được JavaScript tạo tự động -->
+            <div id="storyGroups"></div>
+
+
+            <!-- Thông báo khi không tìm thấy kết quả -->
+            <div class="empty" id="empty" hidden>
+                Không tìm thấy câu chuyện phù hợp.
+                Thử từ khóa khác nhé.
+            </div>
+
+        </section>
+
+    
+
+
+    <!-- =================================
+         PHẦN 4: CỬA SỔ ĐỌC CHI TIẾT CÂU CHUYỆN
+    ================================== -->
+
+    <div
+        class="modal"
+        id="storyModal"
+        aria-hidden="true"
+    >
+
+        <div class="modal-box">
+
+            <!-- 4.1. Phần đầu cửa sổ -->
+            <div class="modal-head">
+
+                <div>
+
+                    <small id="modalHeading">
+                        CÂU CHUYỆN THẬT
+                    </small>
+
+                    <span
+                        class="modal-count"
+                        id="modalCount"
+                    ></span>
+
+                </div>
+
+                <!-- Nút đóng cửa sổ -->
+                <button
+                    class="close"
+                    id="closeModal"
+                    type="button"
+                    aria-label="Đóng"
+                >
+                    ×
+                </button>
+
+            </div>
+
+
+            <!-- 4.2. Nội dung chi tiết -->
+            <div class="modal-body">
+
+                <!-- Hình ảnh bài đăng gốc -->
+                <div class="post-frame">
+
+                    <img
+                        id="postImage"
+                        alt="Ảnh bài đăng gốc"
+                    >
+
+                </div>
+
+
+                <!-- Nội dung câu chuyện -->
+                <div class="modal-copy">
+
+                    <span class="tag" id="modalTag"></span>
+
+                    <h2 id="modalTitle"></h2>
+
+
+                    <!-- Nội dung thủ đoạn -->
+                    <div class="detail">
+
+                        <b>THỦ ĐOẠN</b>
+
+                        <p id="modalTactic"></p>
+
+                    </div>
+
+
+                    <!-- Dấu hiệu cảnh giác -->
+                    <div class="detail">
+
+                        <b>DẤU HIỆU CẢNH GIÁC</b>
+
+                        <p id="modalSigns"></p>
+
+                    </div>
+
+
+                    <!-- Bài học rút ra -->
+                    <div class="detail">
+
+                        <b>BÀI HỌC</b>
+
+                        <p id="modalLesson"></p>
+
+                    </div>
+
+
+                    <!-- 4.3. Các nút tương tác -->
+                    <div class="modal-actions">
+
+                        <!-- Nút nghe audio -->
+                        <button
+                            class="audio-btn"
+                            id="audioBtn"
+                            type="button"
+                        >
+                            ▶ NGHE CÂU CHUYỆN
+
+                            <span class="wave">
+                                <i></i>
+                                <i></i>
+                                <i></i>
+                                <i></i>
+                                <i></i>
+                            </span>
+
+                        </button>
+
+
+                        <!-- Nút mở bài viết gốc -->
+                        <a
+                            class="source-btn"
+                            id="sourceBtn"
+                            target="_blank"
+                            rel="noopener"
+                        >
+                            MỞ BÀI VIẾT ↗
+                        </a>
+
+                    </div>
+
+
+                    <!-- 4.4. Thanh điều khiển audio -->
+                    <div class="audio-progress" id="audioProgress">
+
+                        <span id="audioTime">
+                            00:00
+                        </span>
+
+                        <input
+                            id="audioSeek"
+                            type="range"
+                            min="0"
+                            max="100"
+                            value="0"
+                        >
+
+                        <span id="audioDuration">
+                            --:--
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =================================
+         PHẦN 5: THÔNG BÁO TƯƠNG TÁC
+    ================================== -->
+
+    <div class="toast" id="toast"></div>
+</main>
+
+
+<script src="assets/common.js"></script>
+<script src="assets/cau-chuyen/stories.js"></script>
+<script src="assets/cau-chuyen/script.js"></script>
+</body>
+</html>

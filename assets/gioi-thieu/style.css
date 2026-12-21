@@ -1,0 +1,138 @@
+/* =====================================================
+   2. BIẾN MÀU / FONT
+   ===================================================== */
+:root{
+  --bg-dark:#121521;
+  --bg-blue:#06255f;
+  --orange:#ff751f;
+  --yellow:#ffc800;
+  --note:#ffe27a;
+  --ls-heading:-0.05em;               /* giãn chữ -50 (Canva) = -0.05em */
+  --lh-heading:1.25;                  /* giãn dòng của chữ heading */
+  --btn-text:#121521;                 /* màu chữ trên nút cam */
+  --f-title:HX,"Inter",system-ui,sans-serif;
+  --f-ui:HN,"Inter",system-ui,sans-serif;
+  --f-body:"Inter",system-ui,sans-serif;
+  --pad:clamp(20px,5vw,72px);
+}
+
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg-dark);color:#fff;
+  font-family:var(--f-body);line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--yellow);outline-offset:3px}
+.wrap{width:min(1280px,100% - 2*var(--pad));margin-inline:auto}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* =====================================================
+   4. TRANG 1 – VỀ TỈNH TÁO (cuộn mới hiện phần còn lại)
+   ===================================================== */
+.hero{background:linear-gradient(180deg,var(--bg-dark),var(--bg-blue));min-height:100svh}
+.js .hero{height:170svh}
+.stage{
+  min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;padding:110px var(--pad) 60px;
+}
+.js .stage{position:sticky;top:0;height:100svh}
+
+.hero h1{
+  font-family:var(--f-title);font-weight:400;line-height:1.1;
+  font-size:clamp(2.3rem,7.2vw,5.2rem);
+}
+.hero h1 span{color:var(--yellow)}
+
+.more{display:grid;grid-template-rows:1fr;max-width:1020px}
+.more>div{overflow:hidden;min-height:0;padding-top:clamp(1.5rem,5vh,3.5rem)}
+.js .more{grid-template-rows:0fr;opacity:0;transition:grid-template-rows .9s ease,opacity .9s ease}
+.js .hero.revealed .more{grid-template-rows:1fr;opacity:1}
+
+.hero h2{
+  font-family:var(--f-ui);font-weight:700;line-height:1.2;
+  font-size:clamp(1.3rem,3vw,2.3rem);margin-bottom:1.2rem;
+}
+.hero p{font-size:clamp(.95rem,1.5vw,1.25rem);line-height:1.6}
+
+/* =====================================================
+   5. TRANG 2 – 3 Ô TRẢI NGHIỆM
+   ===================================================== */
+.how{
+  background:linear-gradient(180deg,var(--bg-dark) 0%,var(--bg-blue) 100%);
+  padding:clamp(4rem,10vw,7rem) 0 clamp(5rem,9vw,8rem);text-align:center;
+}
+.how h2{
+  font-family:var(--f-ui);font-weight:700;line-height:var(--lh-heading);letter-spacing:var(--ls-heading);
+  font-size:clamp(1.25rem,2.9vw,2.3rem);text-wrap:balance;
+}
+.note{color:var(--note);font-size:clamp(.9rem,1.3vw,1.1rem);margin-top:.7rem}
+
+.cards{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,2.4vw,32px);
+  margin-top:clamp(2.5rem,6vw,5rem);text-align:left;
+}
+.card{
+  display:flex;flex-direction:column;min-height:clamp(300px,26vw,380px);
+  padding:clamp(1.4rem,3vw,3rem);
+  border:2px solid var(--orange);border-radius:32px;
+  background:linear-gradient(160deg,#20253a,#101836);
+  box-shadow:0 0 60px rgba(0,0,0,.35);
+}
+.card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.card h3{
+  font-family:var(--f-ui);font-weight:400;line-height:1.1;
+  font-size:clamp(1.3rem,2.2vw,1.6rem);max-width:7.5em;
+}
+.card-icon{width:clamp(56px,6vw,88px);aspect-ratio:1.2;object-fit:contain;flex:none}  /* KÍCH THƯỚC ICON Ô */
+.card p{margin:1.5rem 0 2rem;font-size:clamp(.95rem,1.3vw,1.2rem);line-height:1.6}
+.btn{
+  margin-top:auto;align-self:flex-end;
+  background:var(--orange);color:var(--btn-text);
+  font-family:var(--f-ui);font-size:clamp(.85rem,1.1vw,1rem);letter-spacing:var(--ls-heading);
+  padding:.65rem 1.2rem;border-radius:999px;transition:filter .2s,transform .2s;
+}
+.btn:hover{filter:brightness(1.5);transform:translateX(2px)}
+
+@media (max-width:999.98px){
+  .cards{grid-template-columns:1fr;max-width:620px;margin-inline:auto}
+  .card{min-height:0}
+}
+
+/* =====================================================
+   6. TRANG 3 – TECHNICAL OVERVIEW + ĐIỀU CHÚNG TÔI HƯỚNG ĐẾN
+   ===================================================== */
+.about{background:var(--bg-blue);padding:clamp(3rem,8vw,6rem) 0 clamp(5rem,10vw,9rem)}
+.row{display:grid;align-items:center;gap:clamp(1.5rem,4vw,4rem)}
+.row+.row{margin-top:clamp(4rem,9vw,8rem)}
+.row.a{grid-template-columns:minmax(140px,.4fr) 1fr}
+.row.b{grid-template-columns:1fr minmax(160px,.45fr)}
+.deco{width:100%;aspect-ratio:1;object-fit:contain;opacity:.44}   /* ICON MỜ 44% – KÍCH THƯỚC THEO CỘT */
+.row h2{
+  font-family:var(--f-ui);font-weight:700;line-height:var(--lh-heading);letter-spacing:var(--ls-heading);
+  font-size:clamp(1.3rem,3vw,2.3rem);text-wrap:balance;margin-bottom:1rem;
+}
+.row p{font-size:clamp(.92rem,1.25vw,1.1rem);line-height:1.65}
+
+@media (max-width:767.98px){
+  .row.a,.row.b{grid-template-columns:1fr}
+  .deco{width:clamp(120px,40vw,200px);margin-inline:auto}
+  .row.b .deco{order:-1}
+}
+
+/* =====================================================
+   7. HIỆU ỨNG GÕ CHỮ (typing)
+   ===================================================== */
+.js .type .c{opacity:0;transition:opacity .15s}
+.js .type .c.on{opacity:1}
+.type .w{display:inline-block}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .js .more,.js .type .c{transition:none}
+}
+
+/* Menu chung luôn nằm trên cùng khi cuộn */
+.tt-header{position:sticky;top:0}

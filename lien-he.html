@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<script src="assets/am-thanh.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tỉnh Táo - Liên hệ</title>
+<link rel="stylesheet" href="assets/common.css">
+<link rel="stylesheet" href="assets/lien-he/style.css">
+</head>
+<body>
+
+
+<main class="lh">
+<!-- ẢNH 1: TRANG LIÊN HỆ -->
+<div class="view active" id="lh-home">
+  <h1>LIÊN HỆ</h1>
+
+  <div class="cards">
+    <a href="#lh-team" class="card" data-go="lh-team">
+      <img src="assets/lien-he/images/icon-nhom.png" alt="" height="90">
+      <span>Thông tin nhóm<br>thực hiện</span>
+    </a>
+    <a href="#lh-form" class="card" data-go="lh-form">
+      <img src="assets/lien-he/images/icon-bieumau.png" alt="" height="94">
+      <span>Biểu mẫu</span>
+    </a>
+    <a href="#lh-agency" class="card" data-go="lh-agency">
+      <img src="assets/lien-he/images/icon-thongtin.png" alt="" height="94">
+      <span>Thông tin cơ quan<br>chức năng</span>
+    </a>
+  </div>
+</div>
+
+<!-- ẢNH 2: THÔNG TIN NHÓM THỰC HIỆN -->
+<section class="view" id="lh-team">
+  <img class="deco tape-tr" src="assets/lien-he/images/tape-top-right.png" alt="">
+  <img class="deco tape-bl" src="assets/lien-he/images/tape-bottom-left.png" alt="">
+  <img class="deco siren" src="assets/lien-he/images/den-bao.png" alt="">
+  <span class="pill">Thông tin nhóm thực hiện</span>
+  <div class="team-box">
+<p><b>Tỉnh Táo</b> là một dự án truyền thông của sinh viên Học viện Báo chí và Tuyên truyền, giúp sinh viên <em>nhận diện và chủ động phòng tránh các chiêu trò lừa đảo trực tuyến.</em></p>
+    <p>Khi những hành vi lừa đảo ngày càng ẩn mình sau các tin nhắn, cuộc gọi và giao dịch quen thuộc, khả năng nhận ra dấu hiệu bất thường trở thành kỹ năng cần thiết đối với mỗi người dùng Internet.</p>
+  </div>
+  <button class="back" type="button" data-go="lh-home" aria-label="Quay lại"><svg width="86" height="26" viewBox="0 0 86 26" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M82 13H6M18 3L5 13l13 10"/></svg></button>
+</section>
+
+<!-- ẢNH 3 + 4: BIỂU MẪU -->
+<section class="view" id="lh-form">
+  <div class="form-top">
+    <span class="pill">Biểu mẫu</span>
+    <button class="close" type="button" data-go="lh-home" aria-label="Đóng"><svg width="28" height="28" viewBox="0 0 28 28"><circle cx="14" cy="14" r="12" fill="none" stroke="#aeb7d4" stroke-width="2"/><path d="M9 9l10 10M19 9L9 19" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg></button>
+  </div>
+
+  <form id="reportForm" novalidate>
+    <p class="sec">1. Thông tin về vụ việc</p>
+
+    <span class="lbl req">Hình thức lừa đảo bạn muốn phản ánh</span>
+    <div class="chips" data-group="hinhthuc">
+      <button type="button" class="chip">Lừa đảo qua mạng xã hội</button>
+      <button type="button" class="chip">Lừa đảo mua bán trực tuyến</button>
+      <button type="button" class="chip">Giả mạo cơ quan, tổ chức</button>
+      <button type="button" class="chip">Lừa đảo qua điện thoại, tin nhắn</button>
+      <button type="button" class="chip">Lừa đảo tuyển dụng, việc làm</button>
+      <button type="button" class="chip">Lừa đảo tình cảm</button>
+      <button type="button" class="chip">Lừa đảo đầu tư, tài chính</button>
+      <button type="button" class="chip">Hình thức khác</button>
+    </div>
+
+    <span class="lbl req">Nền tảng hoặc kênh xảy ra sự việc</span>
+    <div class="chips" data-group="nentang" style="justify-content:center">
+      <button type="button" class="chip">Facebook</button><button type="button" class="chip">Zalo</button><button type="button" class="chip">TikTok</button>
+      <button type="button" class="chip">Điện thoại / SMS</button><button type="button" class="chip">Website</button><button type="button" class="chip">Email</button>
+      <button type="button" class="chip">Ứng dụng khác</button><button type="button" class="chip">Gặp trực tiếp</button><button type="button" class="chip">Khác</button>
+    </div>
+
+    <span class="lbl req">Tình trạng thiệt hại</span>
+    <div class="chips" data-group="thiethai">
+      <button type="button" class="chip">Chưa bị thiệt hại</button>
+      <button type="button" class="chip">Đã mất tiền hoặc tài sản</button>
+      <button type="button" class="chip">Bị lộ thông tin cá nhân</button>
+      <button type="button" class="chip">Bị chiếm quyền truy cập tài khoản</button>
+      <button type="button" class="chip">Khác / Không rõ</button>
+    </div>
+
+    <div class="grid2">
+      <div>
+        <label class="lbl req" for="ngay">Thời gian xảy ra sự việc</label>
+        <div class="field date"><input id="ngay" type="date"></div>
+      </div>
+      <div>
+        <span class="lbl req">Bằng chứng hoặc tài liệu liên quan</span>
+        <label class="drop" id="drop">
+          <svg width="54" height="42" viewBox="0 0 54 42" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 33a11 11 0 0 1-1-22 15 15 0 0 1 29 3 9.5 9.5 0 0 1-1 19"/><path d="M27 40V18M19 25l8-8 8 8"/></svg>
+          <span id="dropText">Kéo thả hoặc bấm để chọn</span>
+          <input type="file" id="file" multiple>
+        </label>
+      </div>
+    </div>
+
+    <label class="lbl req" for="mota">Mô tả chi tiết dấu hiệu hoặc thủ đoạn lừa đảo</label>
+    <textarea class="field" id="mota" placeholder="Đối tượng đã nói gì, yêu cầu bạn làm gì, bằng cách nào,..."></textarea>
+
+    <label class="lbl" for="doituong" style="margin-top:34px">Thông tin liên quan đến đối tượng (nếu có)</label>
+    <textarea class="field" id="doituong" placeholder="Tên tài khoản, số điện thoại, số tài khoản, đường link,..."></textarea>
+
+    <p class="sec" style="margin-top:54px">2. Thông tin người gửi</p>
+    <div class="chips" id="senderChips" style="justify-content:space-between;margin-bottom:0">
+      <button type="button" class="chip">Gửi thông tin ẩn danh</button>
+      <button type="button" class="chip" id="contactBtn">Thông tin liên hệ (sđt, gmail,...)</button>
+    </div>
+    <div class="contact" id="contactFields">
+      <input class="field" type="tel" id="sdt" placeholder="Số điện thoại" autocomplete="tel">
+      <input class="field" type="email" id="gmail" placeholder="Gmail" autocomplete="email">
+    </div>
+
+    <p class="sec" style="margin-top:34px">3. Xác nhận thông tin</p>
+    <p class="confirm">Tôi xác nhận thông tin cung cấp là trung thực theo hiểu biết của mình và đồng ý để đơn vị quản lý biểu mẫu tiếp nhận, xác minh, sử dụng thông tin cho mục đích cảnh báo cộng đồng.</p>
+    <button class="send" type="submit">Gửi thông tin</button>
+  </form>
+</section>
+
+<!-- ẢNH 5: THÔNG TIN CƠ QUAN CHỨC NĂNG -->
+<section class="view" id="lh-agency">
+  <span class="pill">Thông tin cơ quan chức năng</span>
+  <div class="ag">
+    <div class="ag-col c-red">
+      <div class="logo-e"><img src="assets/lien-he/images/huy-hieu-bo-cong-an.png" alt="" style="height:120px"></div>
+      <div class="ag-box"><span class="ag-tag">BỘ CÔNG AN</span>Số điện thoại đường dây nóng là đầu mối tiếp nhận tin báo, tố giác của người dân về các vụ lừa đảo chiếm đoạt tài sản.</div>
+      <a class="tel red" href="tel:0692345860"><i><img src="assets/lien-he/images/phone-red.png" alt="" width="62" height="62"></i><span>0692.345.860</span></a>
+    </div>
+
+    <div class="ag-col c-org">
+      <div class="logo-e"><img src="assets/lien-he/images/vneid.png" alt="" style="height:120px"></div>
+      <div class="ag-box"><span class="ag-tag">Cục QLHC về TTXH</span>Thông qua điện thoại di động, công dân ở bất cứ đâu cũng có thể gửi thông tin phản ánh, tố giác tội phạm qua ứng dụng VNeID của Bộ Công an.</div>
+    </div>
+
+    <div class="ag-col c-yel">
+      <div class="logo-e"><img src="assets/lien-he/images/huy-hieu-ca-ha-noi.png" alt="" style="height:120px"></div>
+      <div class="ag-box"><span class="ag-tag">CÔNG AN TP<br>HÀ NỘI</span>Đường dây nóng của Công an TP Hà Nội và Phòng An ninh mạng và phòng, chống tội phạm sử dụng công nghệ cao</div>
+      <a class="tel yel mid" href="tel:113"><i><img src="assets/lien-he/images/phone-yellow.png" alt="" width="62" height="62"></i><span>113</span></a>
+      <a class="tel yel" href="tel:0692194053"><i><img src="assets/lien-he/images/phone-yellow.png" alt="" width="62" height="62"></i><span>069.219.4053</span></a>
+    </div>
+
+    <div class="ag-col c-grn">
+      <div class="logo-e"><img src="assets/lien-he/images/huy-hieu-hcm.png" alt="" style="height:120px"></div>
+      <div class="ag-box"><span class="ag-tag">THÀNH PHỐ HCM</span>Người dân có thể gọi đến số điện thoại đường dây nóng để thông tin, trình báo về chiếm đoạt tài sản, lừa đảo qua mạng.</div>
+      <a class="tel grn" href="tel:0838640508"><i><img src="assets/lien-he/images/phone-green.png" alt="" width="62" height="62"></i><span>08.3864.0508</span></a>
+    </div>
+  </div>
+  <button class="back" type="button" data-go="lh-home" aria-label="Quay lại"><svg width="86" height="26" viewBox="0 0 86 26" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M82 13H6M18 3L5 13l13 10"/></svg></button>
+</section>
+
+</main>
+
+
+<script src="assets/common.js"></script>
+<script src="assets/lien-he/script.js"></script>
+</body>
+</html>

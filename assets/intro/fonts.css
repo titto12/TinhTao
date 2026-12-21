@@ -1,0 +1,77 @@
+/* ==========================================================
+   FONTS
+   - Heading Now 71-78 : headline 2, headline 3 (H2, H3)
+   - Heading Now 91-98 : headline (H1)
+   - Inter (variable)  : sub headline, noi dung
+   ========================================================== */
+
+/* ---------- Heading Now 71-78 (family: "Heading Now 7x") ---------- */
+@font-face { font-family: "Heading Now 7x"; font-weight: 100; font-style: normal; font-display: swap; src: url("../fonts/HeadingNow-71Thin.woff2") format("woff2"); }
+@font-face { font-family: "Heading Now 7x"; font-weight: 100; font-style: italic; font-display: swap; src: url("../fonts/HeadingNow-71ThinItalic.woff2") format("woff2"); }
+@font-face { font-family: "Heading Now 7x"; font-weight: 200; font-style: normal; font-display: swap; src: url("../fonts/HeadingNow-72Light.woff2") format("woff2"); }
+@font-face { font-family: "Heading Now 7x"; font-weight: 200; font-style: italic; font-display: swap; src: url("../fonts/HeadingNow-72LightItalic.woff2") format("woff2"); }
+@font-face { font-family: "Heading Now 7x"; font-weight: 300; font-style: normal; font-display: swap; src: url("../fonts/HeadingNow-73Book.woff2") format("woff2"); }
+@font-face { font-family: "Heading Now 7x"; font-weight: 300; font-style: italic; font-display: swap; src: url("../fonts/HeadingNow-73BookItalic.woff2") format("woff2"); }
+@font-face { font-family: "Heading Now 7x"; font-weight: 400; font-style: normal; font-display: swap; src: url("../fonts/HeadingNow-74Regular.woff2") format("woff2"); }
+@font-face { font-family: "Heading Now 7x"; font-weight: 400; font-style: italic; font-display: swap; src: url("../fonts/HeadingNow-74RegularItalic.woff2") format("woff2"); }
+@font-face { font-family: "Heading Now 7x"; font-weight: 500; font-style: normal; font-display: swap; src: url("../fonts/HeadingNow-75Medium.woff2") format("woff2"); }
+@font-face { font-family: "Heading Now 7x"; font-weight: 500; font-style: italic; font-display: swap; src: url("../fonts/HeadingNow-75MediumItalic.woff2") format("woff2"); }
+@font-face { font-family: "Heading Now 7x"; font-weight: 700; font-style: normal; font-display: swap; src: url("../fonts/HeadingNow-76Bold.woff2") format("woff2"); }
+@font-face { font-family: "Heading Now 7x"; font-weight: 700; font-style: italic; font-display: swap; src: url("../fonts/HeadingNow-76BoldItalic.woff2") format("woff2"); }
+@font-face { font-family: "Heading Now 7x"; font-weight: 800; font-style: normal; font-display: swap; src: url("../fonts/HeadingNow-77Extrabold.woff2") format("woff2"); }
+@font-face { font-family: "Heading Now 7x"; font-weight: 800; font-style: italic; font-display: swap; src: url("../fonts/HeadingNow-77ExtraboldItalic.woff2") format("woff2"); }
+@font-face { font-family: "Heading Now 7x"; font-weight: 900; font-style: normal; font-display: swap; src: url("../fonts/HeadingNow-78Heavy.woff2") format("woff2"); }
+@font-face { font-family: "Heading Now 7x"; font-weight: 900; font-style: italic; font-display: swap; src: url("../fonts/HeadingNow-78HeavyItalic.woff2") format("woff2"); }
+
+/* ---------- Heading Now 91-98 (family: "Heading Now 9x") ---------- */
+@font-face { font-family: "Heading Now 9x"; font-weight: 100; font-style: normal; font-display: swap; src: url("../fonts/HeadingNow-91Thin.woff2") format("woff2"); }
+@font-face { font-family: "Heading Now 9x"; font-weight: 100; font-style: italic; font-display: swap; src: url("../fonts/HeadingNow-91ThinItalic.woff2") format("woff2"); }
+@font-face { font-family: "Heading Now 9x"; font-weight: 200; font-style: normal; font-display: swap; src: url("../fonts/HeadingNow-92Light.woff2") format("woff2"); }
+@font-face { font-family: "Heading Now 9x"; font-weight: 200; font-style: italic; font-display: swap; src: url("../fonts/HeadingNow-92LightItalic.woff2") format("woff2"); }
+@font-face { font-family: "Heading Now 9x"; font-weight: 300; font-style: normal; font-display: swap; src: url("../fonts/HeadingNow-93Book.woff2") format("woff2"); }
+@font-face { font-family: "Heading Now 9x"; font-weight: 300; font-style: italic; font-display: swap; src: url("../fonts/HeadingNow-93BookItalic.woff2") format("woff2"); }
+@font-face { font-family: "Heading Now 9x"; font-weight: 400; font-style: normal; font-display: swap; src: url("../fonts/HeadingNow-94Regular.woff2") format("woff2"); }
+@font-face { font-family: "Heading Now 9x"; font-weight: 400; font-style: italic; font-display: swap; src: url("../fonts/HeadingNow-94RegularItalic.woff2") format("woff2"); }
+@font-face { font-family: "Heading Now 9x"; font-weight: 500; font-style: normal; font-display: swap; src: url("../fonts/HeadingNow-95Medium.woff2") format("woff2"); }
+@font-face { font-family: "Heading Now 9x"; font-weight: 500; font-style: italic; font-display: swap; src: url("../fonts/HeadingNow-95MediumItalic.woff2") format("woff2"); }
+@font-face { font-family: "Heading Now 9x"; font-weight: 700; font-style: normal; font-display: swap; src: url("../fonts/HeadingNow-96Bold.woff2") format("woff2"); }
+@font-face { font-family: "Heading Now 9x"; font-weight: 700; font-style: italic; font-display: swap; src: url("../fonts/HeadingNow-96BoldItalic.woff2") format("woff2"); }
+@font-face { font-family: "Heading Now 9x"; font-weight: 800; font-style: normal; font-display: swap; src: url("../fonts/HeadingNow-97Extrabold.woff2") format("woff2"); }
+@font-face { font-family: "Heading Now 9x"; font-weight: 800; font-style: italic; font-display: swap; src: url("../fonts/HeadingNow-97ExtraboldItalic.woff2") format("woff2"); }
+@font-face { font-family: "Heading Now 9x"; font-weight: 900; font-style: normal; font-display: swap; src: url("../fonts/HeadingNow-98Heavy.woff2") format("woff2"); }
+@font-face { font-family: "Heading Now 9x"; font-weight: 900; font-style: italic; font-display: swap; src: url("../fonts/HeadingNow-98HeavyItalic.woff2") format("woff2"); }
+
+/* ---------- Inter variable (tu host, co tieng Viet) ---------- */
+@font-face {
+  font-family: "Inter"; font-style: normal; font-weight: 100 900; font-display: swap;
+  src: url("../fonts/inter-vietnamese-wght-normal.woff2") format("woff2-variations");
+  unicode-range: U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB;
+}
+@font-face {
+  font-family: "Inter"; font-style: normal; font-weight: 100 900; font-display: swap;
+  src: url("../fonts/inter-latin-ext-wght-normal.woff2") format("woff2-variations");
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+@font-face {
+  font-family: "Inter"; font-style: normal; font-weight: 100 900; font-display: swap;
+  src: url("../fonts/inter-latin-wght-normal.woff2") format("woff2-variations");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+
+/* ---------- Inter italic variable ---------- */
+@font-face { font-family: "Inter"; font-style: italic; font-weight: 100 900; font-display: swap; src: url("../fonts/inter-vietnamese-wght-italic.woff2") format("woff2-variations"); unicode-range: U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB; }
+@font-face { font-family: "Inter"; font-style: italic; font-weight: 100 900; font-display: swap; src: url("../fonts/inter-latin-ext-wght-italic.woff2") format("woff2-variations"); unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+@font-face { font-family: "Inter"; font-style: italic; font-weight: 100 900; font-display: swap; src: url("../fonts/inter-latin-wght-italic.woff2") format("woff2-variations"); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+
+/* ---------- Bien CSS ---------- */
+:root {
+  --font-h1:   "Heading Now 9x", "Inter", system-ui, sans-serif;
+  --font-h2:   "Heading Now 7x", "Inter", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+body { font-family: var(--font-body); font-weight: 400; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+h1, .headline                    { font-family: var(--font-h1); font-weight: 800; line-height: 1.05; }
+h2, h3, .headline-2, .headline-3 { font-family: var(--font-h2); font-weight: 700; line-height: 1.15; }
+.sub-headline                    { font-family: var(--font-body); font-weight: 500; }
