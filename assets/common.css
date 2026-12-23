@@ -45,3 +45,6 @@ body.playing #tt-zone:hover+.tt-header,body.playing #tt-zone:focus+.tt-header,bo
 
 /* Điện thoại: nút Chatbot đã có ở góc dưới */
 @media(max-width:600px){.tt-header a.tt-btn{display:none}.tt-menu{margin-left:auto}}
+
+/* Menu luôn dính ở đầu trang khi cuộn (trang nào tự đặt vị trí riêng thì giữ nguyên) */
+.tt-header{position:sticky;top:0;background:linear-gradient(180deg,#131520,#0f1a38)}
