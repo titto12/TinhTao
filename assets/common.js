@@ -9,7 +9,13 @@ const me=document.currentScript,dir=new URL(".",me.src).href,page=location.pathn
 const link=([t,h])=>`<a href="${h}"${h==page?' class="on" aria-current="page"':""}>${t}</a>`;
 const item=([t,h])=>typeof h=="string"?link([t,h]):`<div class="tt-item"><a href="${h[0][1]}"${h.some(x=>x[1]==page)?' class="on"':""}>${t}</a><div class="tt-sub">${h.map(link).join("")}</div></div>`;
 document.body.insertAdjacentHTML("afterbegin",`<div id="tt-zone" tabindex="0" aria-label="Hiện menu"></div><header class="tt-header"><a href="trang-chu.html"><img src="${dir}logo.png" alt="Tỉnh Táo"></a><button class="tt-menu" aria-label="Menu">☰</button><nav class="tt-nav">${MENU.map(item).join("")}</nav><a class="tt-btn" href="#" data-tt-chatbot><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="#000" d="M12 3C6.500 3 2 6.600 2 11c0 2.300 1.200 4.300 3.100 5.800L4 21.500l5-2.700q1.400.300 3 .200c5.500 0 10-3.600 10-8s-4.500-8-10-8z"/><g fill="#ff7420"><circle cx="7.500" cy="11" r="1.500"/><circle cx="12" cy="11" r="1.500"/><circle cx="16.500" cy="11" r="1.500"/></g></svg>Chatbot</a></header>`);
-document.querySelector(".tt-menu").onclick=()=>document.querySelector(".tt-nav").classList.toggle("open");
+const nav=document.querySelector(".tt-nav"),burger=document.querySelector(".tt-menu");
+burger.onclick=()=>{const o=nav.classList.toggle("open");burger.setAttribute("aria-expanded",o)};
+// Điện thoại: bấm mục cha thì mở/đóng menu con, không chuyển trang
+// Cảm ứng (điện thoại, iPad): bấm mục cha để mở/đóng menu con
+const cham=()=>matchMedia("(max-width:1100px)").matches||matchMedia("(hover:none)").matches;
+nav.addEventListener("click",e=>{const a=e.target.closest(".tt-item>a");if(!a||!cham())return;e.preventDefault();const it=a.parentElement,mo=!it.classList.contains("open");nav.querySelectorAll(".tt-item.open").forEach(x=>x.classList.remove("open"));it.classList.toggle("open",mo)});
+document.addEventListener("click",e=>{if(!e.target.closest(".tt-nav"))nav.querySelectorAll(".tt-item.open").forEach(x=>x.classList.remove("open"))});
 const ico=d=>`<i><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg></i>`;
 const social=["facebook","instagram","tiktok","threads"].map(n=>`<a href="#" aria-label="${n}"><img src="${dir}mxh-${n}.png" alt=""></a>`).join("");
 if(document.body.dataset.footer!="none")document.body.insertAdjacentHTML("beforeend",`<footer class="tt-footer"><div class="tt-cols"><div class="tt-about"><img class="tt-logo" src="${dir}logo.png" alt="Tỉnh Táo"><p>Nền tảng giúp người dùng nhận diện chiêu trò lừa đảo trực tuyến và biết cách xử lý đúng lúc.</p><div class="tt-social">${social}</div></div>
