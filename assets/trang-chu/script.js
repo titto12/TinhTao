@@ -101,3 +101,90 @@ glue(document.body);
 /* footer trồi lên: kéo khối cuối trang đè lên màn quy tắc đang đứng yên */
 function lift(){const c=$('#cta'),f=$('.tt-footer');c.style.minHeight=matchMedia(MOB).matches||!f?'0':`${innerHeight-f.offsetHeight-Math.round(innerHeight*.14)}px`;c.style.marginTop=matchMedia(MOB).matches?'0':`-${Math.min(innerHeight,c.offsetHeight+(f?f.offsetHeight:0))}px`;loop()}
 addEventListener('resize',lift);addEventListener('load',lift);document.fonts.ready.then(lift);lift();
+
+/* ===== HIỆU ỨNG TABLET / MOBILE (chạy trên bố cục #mob) ===== */
+(()=>{
+const mob=$('#mob'),mm=mob&&mob.querySelector('.mm');if(!mm)return;
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const el=(cls,html='',tag='div')=>{const d=document.createElement(tag);d.className=cls;d.innerHTML=html;return d};
+mob.classList.add('fx');
+
+/* 1. Khiên + quầng sáng + vòng cung */
+const h1=mm.querySelector('h1'),art=el('m-art','<i class="m-halo"></i><i class="m-ring"></i>');
+art.setAttribute('aria-hidden','true');
+const sh=$('#hero .shield').cloneNode(true);sh.setAttribute('class','m-shield');
+/* đổi id gradient để không trỏ vào bản desktop đang bị ẩn */
+sh.innerHTML=sh.innerHTML.replace(/\b(id="|url\(#)(sg|sf)\b/g,'$1m$2');
+art.appendChild(sh);h1.after(art);
+
+/* 2. Chấm số liệu */
+const stat=mm.querySelector('p.box'),dots=el('m-dots');
+[[555,230,'2025 · 0,18%','khoảng 1/555 người'],[222,110,'2024 · 0,45%','khoảng 1/222 người']].forEach(([n,o,a,b])=>{
+ let h='';for(let i=0;i<n;i++)h+=`<i${i===o?' class="o"':''} style="--d:${Math.round(i/n*900)}ms"></i>`;
+ dots.appendChild(el('m-pn',`<p><b>${a}</b><span>${b}</span></p><div class="m-g">${h}</div>`))});
+stat.after(dots);
+
+/* 3. Quy tắc 5 – 4: chữ sáng dần theo cuộn, chạm câu hỏi để mở */
+const tl=mm.querySelector('.mtl'),olds=[...mm.querySelectorAll('details')],
+ rh=olds[0].previousElementSibling.previousElementSibling,rp=olds[0].previousElementSibling;
+const rule=el('m-rule','<div class="m-stage"><i class="m-tape a1"></i><i class="m-tape a2"></i><h2 class="m-ttl">QUY TẮC 5 – 4</h2><p class="m-intro"></p><div class="m-qs"></div><p class="m-hint">Chạm vào từng câu hỏi để xem gợi ý</p><i class="m-door l"></i><i class="m-door r"></i></div>','section');
+rh.before(rule);[rh,rp,...olds].forEach(e=>e.remove());
+const letters=[];
+/* tách chữ theo từ để không bị ngắt dòng giữa từ */
+function split(box,str,line){let key=0;
+ str.split(/(\[\[|\]\]|\s+)/).forEach(part=>{
+  if(part==='[['){key=1;return}if(part===']]'){key=0;return}if(!part)return;
+  if(/^\s+$/.test(part)){box.append(' ');return}
+  const w=el('m-w','','span');for(const ch of part){const s=el(key?'m-c k':'m-c','','span');s.textContent=ch;w.appendChild(s);letters.push({s,line,key})}box.appendChild(w)})}
+split(rule.querySelector('.m-intro'),'Dừng lại 5s - tự hỏi 4 câu tự hỏi trước khi quyết định',0);
+const qs=QS.map((t,i)=>{const b=el('m-q','','button');b.type='button';split(b,t,i+1);b.setAttribute('aria-label',DET[i][0]);rule.querySelector('.m-qs').appendChild(b);return b});
+
+/* khung chi tiết: tiêu đề bay từ câu hỏi lên */
+const pop=el('m-pop','<div class="m-card" role="dialog" aria-modal="true"><button class="m-x" aria-label="Đóng">×</button><h3></h3><div></div></div>');
+document.body.appendChild(pop);
+const pt=pop.querySelector('h3'),pb=pop.querySelector('h3+div');let from=null;
+function show(i){from=qs[i];pt.textContent=DET[i][0];pb.innerHTML=`<p>${hl(DET[i][1])}</p><p>${DET[i][2]}</p>`;
+ pop.classList.add('o');document.documentElement.style.overflow='hidden';
+ if(!still){const a=from.getBoundingClientRect(),b=pt.getBoundingClientRect();
+  pt.animate([{transform:`translateY(${a.top+a.height/2-b.top-b.height/2}px) scale(.7)`,color:'#fff'},{transform:'none'}],{duration:600,easing:EASE});
+  pb.animate([{opacity:0,transform:'translateY(40px) scale(.92)'},{opacity:1,transform:'none'}],{duration:550,delay:150,easing:EASE,fill:'backwards'})}
+ pop.querySelector('.m-x').focus({preventScroll:true})}
+function hide(){if(!pop.classList.contains('o'))return;pop.classList.remove('o');document.documentElement.style.overflow='';from&&from.focus({preventScroll:true})}
+qs.forEach((b,i)=>b.onclick=()=>show(i));
+pop.onclick=e=>{if(e.target===pop||e.target.closest('.m-x'))hide()};
+addEventListener('keydown',e=>{if(e.key==='Escape')hide()});
+
+/* 4. Hiện dần khi cuộn tới + số chạy */
+const items=[h1,art,...mm.querySelectorAll(':scope>.box,:scope>.btn,:scope>h2'),...tl.children,...dots.children,...document.querySelectorAll('#cta h2,#cta p,#cta a')];
+function count(s){const t=s.textContent,m=t.match(/\d\.\d{3}/);if(!m||still)return;
+ const to=+m[0].replace('.','');let t0;
+ const step=n=>{t0??=n;const p=cl((n-t0)/1400),v=Math.round(to*(1-(1-p)**3));
+  s.textContent=p<1?t.replace(m[0],v.toLocaleString('vi-VN')):t;if(p<1)requestAnimationFrame(step)};
+ requestAnimationFrame(step)}
+if(still||!('IntersectionObserver'in window))items.forEach(e=>e.classList.add('in'));
+else{const io=new IntersectionObserver(list=>list.forEach(x=>{if(!x.isIntersecting)return;const t=x.target;t.classList.add('in');io.unobserve(t);const n=t.querySelector(':scope>strong');if(n)count(n)}),{threshold:.15});
+ items.forEach(e=>{e.classList.add('m-rv');io.observe(e)});$('#cta').classList.add('fx')}
+
+/* 5. Hiệu ứng bám theo cuộn */
+const stage=rule.querySelector('.m-stage'),total=letters.length;let raf=0;
+function paint(){raf=0;if(!matchMedia(MOB).matches){hide();return}
+ const vh=innerHeight,th=($('.tt-header')||{}).offsetHeight||0;mob.style.setProperty('--th',th+'px');
+ const y=Math.max(0,scrollY);
+ art.style.setProperty('--py',(still?0:Math.min(y*.18,70))+'px');
+ const r=tl.getBoundingClientRect();tl.style.setProperty('--p',still?1:cl((vh*.75-r.top)/r.height));
+ [...tl.children].forEach(li=>li.classList.toggle('lit',still||li.getBoundingClientRect().top<vh*.75));
+ const b=rule.getBoundingClientRect(),run=b.height-stage.offsetHeight;
+ /* cửa mở từ lúc khung trượt vào, chữ sáng trong lúc khung đứng yên */
+ const open=still?1:ss(th-b.top,-vh*.45,run*.12),p=still?1:cl((th-b.top)/run);
+ rule.style.setProperty('--open',open);
+ const t=cl((p-.1)/.55),W=14;
+ const kw=[0,1,2,3].map(i=>still?1:ss(p,.68+.05*i,.76+.05*i));
+ letters.forEach((c,i)=>{const lit=cl((t*(total+W)-i)/W),k=c.line?kw[c.line-1]:kw[0];
+  let col=mix([62,66,82],[255,255,255],lit);
+  if(!c.key&&k>0)col=mix([62,66,82].map((v,j)=>v+(255-v)*lit),[140,144,160],k);
+  c.s.style.color=c.key&&k>.5?'var(--y)':col;
+  c.s.style.textShadow=c.key&&k>0?`0 0 ${12*k}px rgba(255,196,0,${.8*k})`:'none'});
+ rule.classList.toggle('ready',p>.85)}
+const ask=()=>{if(!raf)raf=requestAnimationFrame(paint)};
+addEventListener('scroll',ask,{passive:true});addEventListener('resize',ask);addEventListener('load',ask);ask();
+})();
